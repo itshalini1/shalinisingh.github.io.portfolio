@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Shalini Singh — Dev Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #0b0b0f;
+    --surface: #13131a;
+    --surface2: #1c1c27;
+    --border: rgba(255,255,255,0.07);
+    --border2: rgba(255,255,255,0.13);
+    --text: #f0eee9;
+    --muted: #7a7893;
+    --accent: #b5f36a;
+    --accent2: #7c6ef7;
+    --accent3: #f36a9e;
+    --mono: 'Space Mono', monospace;
+    --sans: 'DM Sans', sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.1rem 3rem;
+    background: rgba(11,11,15,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 0.5px solid var(--border);
+  }
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 14px;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 13px; font-family: var(--mono);
+    color: var(--muted); text-decoration: none;
+    letter-spacing: 0.04em; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 8rem 3rem 4rem;
+    position: relative; overflow: hidden;
+  }
+  .hero-grid-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background-image:
+      linear-gradient(rgba(181,243,106,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(181,243,106,0.03) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  .hero-glow {
+    position: absolute; top: -100px; right: -100px;
+    width: 600px; height: 600px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(124,110,247,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-content { position: relative; z-index: 1; max-width: 720px; }
+  .hero-tag {
+    display: inline-block;
+    font-family: var(--mono); font-size: 12px;
+    color: var(--accent); letter-spacing: 0.1em;
+    border: 0.5px solid rgba(181,243,106,0.3);
+    padding: 4px 12px; border-radius: 100px;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.6s ease both;
+  }
+  h1.hero-name {
+    font-family: var(--mono); font-weight: 700;
+    font-size: clamp(2.6rem, 6vw, 5rem);
+    line-height: 1.05; letter-spacing: -0.02em;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+  h1.hero-name span { color: var(--accent2); }
+  .hero-desc {
+    margin-top: 1.5rem; font-size: 1.1rem;
+    color: var(--muted); max-width: 480px;
+    line-height: 1.8;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+  .hero-cta {
+    margin-top: 2.5rem; display: flex; gap: 1rem; flex-wrap: wrap;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+  .btn-primary {
+    font-family: var(--mono); font-size: 13px;
+    background: var(--accent); color: #0b0b0f;
+    border: none; padding: 12px 28px; border-radius: 6px;
+    cursor: pointer; font-weight: 700; letter-spacing: 0.04em;
+    transition: opacity 0.2s, transform 0.15s;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-primary:hover { opacity: 0.85; transform: translateY(-1px); }
+  .btn-secondary {
+    font-family: var(--mono); font-size: 13px;
+    background: transparent; color: var(--text);
+    border: 0.5px solid var(--border2); padding: 12px 28px; border-radius: 6px;
+    cursor: pointer; letter-spacing: 0.04em;
+    transition: border-color 0.2s, transform 0.15s;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-secondary:hover { border-color: var(--accent2); transform: translateY(-1px); }
+
+  /* ── SKILLS BAR ── */
+  .skills-bar {
+    border-top: 0.5px solid var(--border);
+    border-bottom: 0.5px solid var(--border);
+    padding: 1.2rem 3rem;
+    display: flex; align-items: center; gap: 2rem;
+    overflow: hidden;
+  }
+  .skills-label {
+    font-family: var(--mono); font-size: 11px;
+    color: var(--muted); letter-spacing: 0.1em;
+    white-space: nowrap; text-transform: uppercase;
+  }
+  .skills-scroll {
+    display: flex; gap: 1.5rem;
+    animation: scroll-left 20s linear infinite;
+    flex-shrink: 0;
+  }
+  .skill-chip {
+    font-family: var(--mono); font-size: 12px;
+    color: var(--text); letter-spacing: 0.05em;
+    white-space: nowrap; display: flex; align-items: center; gap: 6px;
+  }
+  .skill-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+  @keyframes scroll-left {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 6rem 3rem; }
+  .section-label {
+    font-family: var(--mono); font-size: 12px;
+    color: var(--accent); letter-spacing: 0.12em;
+    text-transform: uppercase; margin-bottom: 0.5rem;
+  }
+  .section-title {
+    font-family: var(--mono); font-size: clamp(1.6rem, 3vw, 2.4rem);
+    font-weight: 700; letter-spacing: -0.02em;
+    margin-bottom: 3rem; line-height: 1.2;
+  }
+
+  /* ── PROJECTS ── */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+  .project-card {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: 12px;
+    padding: 1.75rem;
+    transition: border-color 0.2s, transform 0.2s;
+    cursor: pointer;
+    position: relative; overflow: hidden;
+  }
+  .project-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: var(--card-accent, var(--accent));
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .project-card:hover { border-color: var(--border2); transform: translateY(-3px); }
+  .project-card:hover::before { transform: scaleX(1); }
+  .project-icon {
+    font-size: 28px; margin-bottom: 1rem;
+    display: flex; align-items: center; justify-content: center;
+    width: 52px; height: 52px;
+    background: var(--surface2); border-radius: 10px;
+    border: 0.5px solid var(--border);
+  }
+  .project-title {
+    font-family: var(--mono); font-size: 15px;
+    font-weight: 700; margin-bottom: 0.5rem; color: var(--text);
+  }
+  .project-desc {
+    font-size: 14px; color: var(--muted); line-height: 1.65;
+    margin-bottom: 1.25rem;
+  }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag {
+    font-family: var(--mono); font-size: 11px;
+    padding: 3px 10px; border-radius: 100px;
+    letter-spacing: 0.04em;
+  }
+  .tag-python { background: rgba(181,243,106,0.1); color: var(--accent); border: 0.5px solid rgba(181,243,106,0.2); }
+  .tag-c { background: rgba(243,106,158,0.1); color: var(--accent3); border: 0.5px solid rgba(243,106,158,0.2); }
+  .tag-cpp { background: rgba(124,110,247,0.1); color: var(--accent2); border: 0.5px solid rgba(124,110,247,0.2); }
+  .tag-cli { background: rgba(122,120,147,0.15); color: var(--muted); border: 0.5px solid var(--border); }
+  .project-footer {
+    margin-top: 1.25rem; padding-top: 1rem;
+    border-top: 0.5px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .project-link {
+    font-family: var(--mono); font-size: 12px;
+    color: var(--muted); text-decoration: none;
+    letter-spacing: 0.04em;
+    transition: color 0.2s;
+  }
+  .project-link:hover { color: var(--accent); }
+  .project-status {
+    font-family: var(--mono); font-size: 11px;
+    padding: 3px 10px; border-radius: 100px;
+  }
+  .status-done { background: rgba(181,243,106,0.1); color: var(--accent); }
+  .status-wip { background: rgba(124,110,247,0.1); color: var(--accent2); }
+
+  /* ── ABOUT ── */
+  #about .inner {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 4rem; align-items: start;
+  }
+  .about-text p { color: var(--muted); line-height: 1.85; margin-bottom: 1.2rem; }
+  .about-text p strong { color: var(--text); font-weight: 500; }
+  .stats-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+  }
+  .stat-card {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: 10px; padding: 1.25rem;
+  }
+  .stat-num {
+    font-family: var(--mono); font-size: 2rem;
+    font-weight: 700; color: var(--accent); line-height: 1;
+    margin-bottom: 4px;
+  }
+  .stat-label { font-size: 13px; color: var(--muted); }
+
+  /* ── SKILLS DEEP ── */
+  .lang-list { display: flex; flex-direction: column; gap: 1rem; max-width: 560px; }
+  .lang-item { display: flex; flex-direction: column; gap: 6px; }
+  .lang-header { display: flex; justify-content: space-between; align-items: center; }
+  .lang-name { font-family: var(--mono); font-size: 13px; color: var(--text); }
+  .lang-level { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+  .lang-bar {
+    height: 4px; background: var(--surface2);
+    border-radius: 100px; overflow: hidden;
+  }
+  .lang-fill {
+    height: 100%; border-radius: 100px;
+    background: var(--bar-color, var(--accent));
+    animation: fillBar 1.2s ease both;
+    animation-play-state: paused;
+  }
+  .lang-fill.animate { animation-play-state: running; }
+  @keyframes fillBar {
+    from { width: 0 !important; }
+  }
+
+  /* ── CONTACT ── */
+  #contact {
+    border-top: 0.5px solid var(--border);
+    text-align: center; padding: 6rem 3rem;
+  }
+  .contact-links { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 2.5rem; }
+  .contact-chip {
+    display: flex; align-items: center; gap: 8px;
+    font-family: var(--mono); font-size: 13px;
+    color: var(--muted); text-decoration: none;
+    border: 0.5px solid var(--border);
+    padding: 10px 20px; border-radius: 8px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .contact-chip:hover { color: var(--text); border-color: var(--border2); }
+  .contact-chip svg { width: 15px; height: 15px; fill: currentColor; }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 0.5px solid var(--border);
+    padding: 1.5rem 3rem;
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: var(--mono); font-size: 11px; color: var(--muted);
+  }
+  footer span { color: var(--accent); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    #hero, section { padding-left: 1.5rem; padding-right: 1.5rem; }
+    #about .inner { grid-template-columns: 1fr; gap: 2rem; }
+    .skills-bar { padding: 1rem 1.5rem; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">shalini.singh()</div>
+  <ul class="nav-links">
+    <li><a href="#projects">projects</a></li>
+    <li><a href="#about">about</a></li>
+    <li><a href="#skills">skills</a></li>
+    <li><a href="#contact">contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-tag">// currently building cool things</div>
+    <h1 class="hero-name">Shalini<br/><span>Singh</span></h1>
+    <p class="hero-desc">
+      Coding student obsessed with Python. I build practical tools — planners, task managers, utilities — that actually solve problems.
+    </p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn-primary">View Projects</a>
+      <a href="#contact" class="btn-secondary">Say Hello →</a>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS TICKER -->
+<div class="skills-bar">
+  <span class="skills-label">stack</span>
+  <div style="display:flex; overflow:hidden; flex:1;">
+    <div class="skills-scroll" id="ticker">
+      <span class="skill-chip"><span class="skill-dot"></span>Python</span>
+      <span class="skill-chip"><span class="skill-dot" style="background:var(--accent3)"></span>C</span>
+      <span class="skill-chip"><span class="skill-dot" style="background:var(--accent2)"></span>C++</span>
+      <span class="skill-chip"><span class="skill-dot"></span>File I/O</span>
+      <span class="skill-chip"><span class="skill-dot" style="background:var(--accent3)"></span>Data Structures</span>
+      <span class="skill-chip"><span class="skill-dot" style="background:var(--accent2)"></span>Algorithms</span>
+      <span class="skill-chip"><span class="skill-dot"></span>CLI Tools</span>
+      <span class="skill-chip"><span class="skill-dot" style="background:var(--accent3)"></span>OOP</span>
+      <span class="skill-chip"><span class="skill-dot" style="background:var(--accent2)"></span>Git</span>
+      <!-- duplicate for seamless loop -->
+      <span class="skill-chip"><span class="skill-dot"></span>Python</span>
+      <span class="skill-chip"><span class="skill-dot" style="background:var(--accent3)"></span>C</span>
+      <span class="skill-chip"><span class="skill-dot" style="background:var(--accent2)"></span>C++</span>
+      <span class="skill-chip"><span class="skill-dot"></span>File I/O</span>
+      <span class="skill-chip"><span class="skill-dot" style="background:var(--accent3)"></span>Data Structures</span>
+      <span class="skill-chip"><span class="skill-dot" style="background:var(--accent2)"></span>Algorithms</span>
+      <span class="skill-chip"><span class="skill-dot"></span>CLI Tools</span>
+      <span class="skill-chip"><span class="skill-dot" style="background:var(--accent3)"></span>OOP</span>
+      <span class="skill-chip"><span class="skill-dot" style="background:var(--accent2)"></span>Git</span>
+    </div>
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label reveal">// my work</div>
+  <h2 class="section-title reveal">Tools I've Built</h2>
+  <div class="projects-grid">
+
+    <div class="project-card reveal" style="--card-accent: var(--accent);">
+      <div class="project-icon">📅</div>
+      <div class="project-title">Daily Planner</div>
+      <div class="project-desc">A terminal-based daily planner to organise tasks by time slots. Supports saving and loading plans from files so nothing gets lost.</div>
+      <div class="project-tags">
+        <span class="tag tag-python">Python</span>
+        <span class="tag tag-cli">CLI</span>
+      </div>
+      <div class="project-footer">
+        <a class="project-link" href="#">github →</a>
+        <span class="project-status status-done">completed</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal" style="--card-accent: var(--accent2);">
+      <div class="project-icon">✅</div>
+      <div class="project-title">To-Do List Manager</div>
+      <div class="project-desc">Feature-rich task manager with priority levels, due dates, and persistent storage. Built with Python's JSON module for clean data handling.</div>
+      <div class="project-tags">
+        <span class="tag tag-python">Python</span>
+        <span class="tag tag-cli">CLI</span>
+      </div>
+      <div class="project-footer">
+        <a class="project-link" href="#">github →</a>
+        <span class="project-status status-done">completed</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal" style="--card-accent: var(--accent3);">
+      <div class="project-icon">🧮</div>
+      <div class="project-title">Calculator (C)</div>
+      <div class="project-desc">A solid command-line calculator written in C. Handles arithmetic, operator precedence, and edge cases like division by zero gracefully.</div>
+      <div class="project-tags">
+        <span class="tag tag-c">C</span>
+        <span class="tag tag-cli">CLI</span>
+      </div>
+      <div class="project-footer">
+        <a class="project-link" href="#">github →</a>
+        <span class="project-status status-done">completed</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal" style="--card-accent: var(--accent2);">
+      <div class="project-icon">📒</div>
+      <div class="project-title">Student Grade Tracker</div>
+      <div class="project-desc">Track subjects, marks, and GPA with auto-calculations. Stores records persistently and generates a quick performance summary.</div>
+      <div class="project-tags">
+        <span class="tag tag-python">Python</span>
+      </div>
+      <div class="project-footer">
+        <a class="project-link" href="#">github →</a>
+        <span class="project-status status-done">completed</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal" style="--card-accent: var(--accent);">
+      <div class="project-icon">🔐</div>
+      <div class="project-title">Password Generator</div>
+      <div class="project-desc">Generates strong, customisable passwords with control over length, symbols, and complexity. Simple utility with a clean interface.</div>
+      <div class="project-tags">
+        <span class="tag tag-python">Python</span>
+      </div>
+      <div class="project-footer">
+        <a class="project-link" href="#">github →</a>
+        <span class="project-status status-done">completed</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal" style="--card-accent: var(--accent3);">
+      <div class="project-icon">📦</div>
+      <div class="project-title">Linked List Library (C++)</div>
+      <div class="project-desc">Custom implementation of singly and doubly linked lists with full insert, delete, search, and traversal operations. A data structures deep-dive.</div>
+      <div class="project-tags">
+        <span class="tag tag-cpp">C++</span>
+      </div>
+      <div class="project-footer">
+        <a class="project-link" href="#">github →</a>
+        <span class="project-status status-wip">in progress</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="inner">
+    <div class="about-text reveal">
+      <div class="section-label">// about me</div>
+      <h2 class="section-title" style="margin-bottom:1.5rem;">Hey, I'm Shalini.</h2>
+      <p>I'm a <strong>coding student</strong> who loves turning ideas into working programs. My language of choice is <strong>Python</strong> — I love how much you can do with so little code.</p>
+      <p>I also write in <strong>C and C++</strong> when I want to get closer to the metal and really understand what's happening under the hood. Data structures, memory management, pointers — the works.</p>
+      <p>Most of my projects are <strong>tools</strong> — things that are actually useful in day-to-day life. I believe good code solves real problems, and I like building things I'd actually use myself.</p>
+    </div>
+    <div>
+      <div class="stats-grid reveal">
+        <div class="stat-card">
+          <div class="stat-num">6+</div>
+          <div class="stat-label">Projects built</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">3</div>
+          <div class="stat-label">Languages used</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">∞</div>
+          <div class="stat-label">Bugs squashed</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">100%</div>
+          <div class="stat-label">Passion for code</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label reveal">// languages</div>
+  <h2 class="section-title reveal">What I Code In</h2>
+  <div class="lang-list" id="langList">
+    <div class="lang-item reveal">
+      <div class="lang-header">
+        <span class="lang-name">Python</span>
+        <span class="lang-level">Primary Language</span>
+      </div>
+      <div class="lang-bar"><div class="lang-fill" style="width:88%; --bar-color: var(--accent);"></div></div>
+    </div>
+    <div class="lang-item reveal">
+      <div class="lang-header">
+        <span class="lang-name">C</span>
+        <span class="lang-level">Proficient</span>
+      </div>
+      <div class="lang-bar"><div class="lang-fill" style="width:68%; --bar-color: var(--accent3);"></div></div>
+    </div>
+    <div class="lang-item reveal">
+      <div class="lang-header">
+        <span class="lang-name">C++</span>
+        <span class="lang-level">Learning</span>
+      </div>
+      <div class="lang-bar"><div class="lang-fill" style="width:55%; --bar-color: var(--accent2);"></div></div>
+    </div>
+    <div class="lang-item reveal">
+      <div class="lang-header">
+        <span class="lang-name">Git / GitHub</span>
+        <span class="lang-level">Comfortable</span>
+      </div>
+      <div class="lang-bar"><div class="lang-fill" style="width:72%; --bar-color: var(--accent);"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label" style="margin-bottom:0.5rem;">// get in touch</div>
+  <h2 class="section-title" style="margin-bottom:1rem;">Let's Connect</h2>
+  <p style="color:var(--muted); max-width:400px; margin:0 auto; font-size:15px;">Whether it's a collab, a question, or just saying hi — my inbox is always open.</p>
+  <div class="contact-links">
+    <a href="mailto:shalini@email.com" class="contact-chip">
+      <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+      shalini@email.com
+    </a>
+    <a href="https://github.com/" class="contact-chip" target="_blank">
+      <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.49.5.09.66-.22.66-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.56 9.56 0 0112 6.8c.85.004 1.7.115 2.5.337 1.9-1.29 2.74-1.02 2.74-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.16.58.67.48A10.01 10.01 0 0022 12c0-5.52-4.48-10-10-10z"/></svg>
+      github
+    </a>
+    <a href="https://linkedin.com/" class="contact-chip" target="_blank">
+      <svg viewBox="0 0 24 24"><path d="M19 3a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14m-.5 15.5v-5.3a3.26 3.26 0 00-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 011.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 001.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 00-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+      linkedin
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>Shalini Singh</span>
+  <span>built with <span>♡</span> and Python vibes — 2025</span>
+</footer>
+
+<script>
+  // Intersection observer for reveal animations
+  const revealEls = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        e.target.style.transitionDelay = (i * 0.05) + 's';
+        e.target.classList.add('visible');
+        // Trigger bar fills
+        const fill = e.target.querySelector('.lang-fill');
+        if (fill) fill.classList.add('animate');
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
